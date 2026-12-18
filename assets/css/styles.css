@@ -1082,3 +1082,6 @@ html[lang] .photo[data-school] .photo-note::before, html[lang] .hero-slide .phot
 .legal a { text-decoration: underline; text-underline-offset: 3px; }
 .legal__date { color: var(--ink-soft); font-size: .9375rem; margin-top: var(--s-4); }
 .footer-privacy { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Small note under a school list (e.g. optional paid classes) */
+.sp-note { margin-top: var(--s-3); font-size: .875rem; color: var(--ink-soft); }

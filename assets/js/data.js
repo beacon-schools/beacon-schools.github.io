@@ -22,7 +22,7 @@ window.BEACON = {
       hours: "8:30 AM to 5:30 PM, before care from 7:00 AM",
       hoursPending: null,
       approach: "Thematic, hands-on learning inspired by HighScope active learning, with a focus on school readiness.",
-      included: ["Robotics", "Cooking", "Music", "PE"],
+      included: ["Music", "PE"],
       includedPending: null,
       signatureSpaces: ["Carousel City, a pretend-play town", "Music Garden"],
       results: "Highest VPK Scores in the Area",
@@ -30,7 +30,7 @@ window.BEACON = {
       accreditation: "Cognia accredited",
       director: "Rebecca Moss",
       directorPending: null,
-      keyFacts: ["Cognia accredited", "Highest VPK Scores in the Area", "Robotics, cooking, music and PE included"],
+      keyFacts: ["Cognia accredited", "Highest VPK Scores in the Area", "Music and PE included, robotics optional"],
       tourUrl: "https://live.childcarecrm.com/forms/tour-booking/chooser?customerId=e3197e06ee9a0fc7b690fb9399ea4a49&formId=b42a0ab3-0e2f-443b-ba55-bed7e2c55200",
       contactUrl: "https://live.childcarecrm.com/portal/index.php?formId=e3197e06ee9a0fc7b690fb9399ea4a49&webForm=d9f21267-fdaf-45d9-9096-c22c9fb02dfd",
       color: "#db4c22",
@@ -43,12 +43,12 @@ window.BEACON = {
         ages: ["Bebés", "Toddlers", "Preescolar", "Pre-K", "VPK"],
         hours: "8:30 AM a 5:30 PM, cuidado temprano desde las 7:00 AM",
         approach: "Aprendizaje práctico por temas, inspirado en el aprendizaje activo de HighScope, con foco en la preparación para el kínder.",
-        included: ["Robótica", "Cocina", "Música", "Educación física"],
+        included: ["Música", "Educación física"],
         signatureSpaces: ["Carousel City, un pueblo para el juego simbólico", "Music Garden"],
         results: "Los mejores puntajes VPK de la zona",
         valueAdd: "Los niños llegan al kínder seguros y preparados, aprendiendo con juegos y experimentos, en grupos pequeños y con un ambiente familiar.",
         accreditation: "Acreditado por Cognia",
-        keyFacts: ["Acreditado por Cognia", "Los mejores puntajes VPK de la zona", "Robótica, cocina, música y educación física incluidas"]
+        keyFacts: ["Acreditado por Cognia", "Los mejores puntajes VPK de la zona", "Música y educación física incluidas, robótica opcional"]
       }
     },
     {
