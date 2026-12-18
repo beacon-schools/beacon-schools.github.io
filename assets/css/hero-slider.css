@@ -1,0 +1,85 @@
+/* Beacon Schools: Home hero slideshow (assets/js/hero-slider.js).
+   The frame keeps the .photo classes of the original hero photo (4:5, radius 24px,
+   4:3 on phones), so nothing shifts when the slideshow takes over. */
+
+.hero-slider { isolation: isolate; }
+/* Missing-photo placeholders are handled per slide, never on the whole frame. */
+.hero-slider.is-missing::before, .hero-slider.is-missing::after { content: none; }
+
+.hero-slider__track { position: absolute; inset: 0; border-radius: inherit; }
+
+.hero-slide {
+  position: absolute; inset: 0; margin: 0; border-radius: inherit; overflow: hidden;
+  opacity: 0; visibility: hidden; z-index: 0;
+  transition: opacity 800ms var(--ease-out), visibility 0s linear 800ms;
+}
+.hero-slide.is-prev { opacity: 1; visibility: visible; z-index: 1; transition: none; }
+.hero-slide.is-active { opacity: 1; visibility: visible; z-index: 2; transition: opacity 800ms var(--ease-out), visibility 0s; }
+
+.hero-slide__media {
+  display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit;
+  outline: 1px solid rgba(30, 43, 60, 0.1); outline-offset: -1px;
+  transform: scale(1.04);
+  transition: transform 4500ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.hero-slide.is-active .hero-slide__media { transform: scale(1); }
+
+/* Missing file: same look as .photo.is-missing */
+.hero-slide.is-missing { background: linear-gradient(150deg, #DDE7F2 0%, #BFD9DC 55%, #A9C6D8 100%); }
+.hero-slide.is-missing .hero-slide__media { visibility: hidden; }
+.hero-slide.is-missing::after {
+  content: attr(data-placeholder);
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap;
+  font-size: var(--fs-xs); font-weight: 600; color: var(--navy-900);
+  background: rgba(255, 255, 255, 0.82); border-radius: var(--r-sm); padding: 0.2em 0.6em;
+}
+
+/* No review note on the home carousel (Diego, 2026-12-14): the slot code lives in LEEME.md and the Excel guide. */
+.hero-slide__note, [data-hero-slider] > .photo-note { display: none !important; }
+
+/* School badge (.photo-badge, styles.css): bottom left, leaving room for the controls.
+   In narrow frames it moves up, above the controls row. */
+.hero-slide .photo-badge { max-width: calc(100% - 13rem); }
+@container (max-width: 460px) {
+  .hero-slide .photo-badge { max-width: calc(100% - 2 * var(--s-3)); bottom: calc(var(--s-3) + 30px + var(--s-2)); }
+}
+
+/* Controls: one quiet pill, bottom right */
+.hero-slider__controls {
+  position: absolute; right: var(--s-3); bottom: var(--s-3); z-index: 3;
+  display: flex; align-items: center; gap: 2px;
+  padding: 1px 4px 1px 1px;
+  background: rgba(255, 255, 255, 0.88); border-radius: var(--r-pill);
+  box-shadow: var(--shadow-soft);
+}
+.hero-slider__toggle {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; flex: none;
+  padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--navy-900); cursor: pointer;
+  transition-property: background-color; transition-duration: var(--dur-fast);
+}
+.hero-slider__toggle:hover { background: var(--mist); }
+.hero-slider__toggle .icon { width: 11px; height: 11px; fill: currentColor; stroke: none; }
+
+.hero-slider__dots { display: flex; align-items: center; }
+.hero-slider__dot {
+  display: inline-grid; place-items: center; width: 14px; height: 28px; flex: none;
+  padding: 0; border: 0; border-radius: var(--r-pill); background: transparent; cursor: pointer;
+}
+.hero-slider__dot::before {
+  content: ""; width: 6px; height: 6px; border-radius: var(--r-pill);
+  background: var(--navy-900); opacity: 0.3;
+  transition-property: width, opacity; transition-duration: var(--dur-med); transition-timing-function: var(--ease-out);
+}
+.hero-slider__dot:hover::before { opacity: 0.6; }
+.hero-slider__dot[aria-current="true"]::before { width: 12px; opacity: 1; }
+.hero-slider__dot[aria-current="true"] { width: 20px; }
+
+@media (max-width: 480px) {
+  .hero-slider__dot { width: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide, .hero-slide.is-active { transition: opacity 1ms, visibility 0s; }
+  .hero-slide__media, .hero-slide.is-active .hero-slide__media { transform: none; transition: none; }
+  .hero-slider__dot::before { transition: none; }
+}
