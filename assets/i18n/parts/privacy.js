@@ -18,5 +18,5 @@ Object.assign(window.I18N.es, {
   "privacy.s8": "<h2>Cómo protegemos y conservamos la información</h2><p>Este sitio funciona con conexión segura (HTTPS). Conservamos la información que comparten las familias el tiempo necesario para responder, para el proceso de admisión y para cumplir nuestras obligaciones legales.</p>",
   "privacy.s9": "<h2>Sus opciones</h2><ul><li>Puede pedirnos ver, corregir o borrar la información que compartió con nosotros.</li><li>Puede dejar de recibir correos con el enlace para cancelar la suscripción, o mensajes de texto respondiendo STOP.</li><li>Como este sitio no hace seguimiento de los visitantes, no cambia su funcionamiento ante las señales de \"Do Not Track\".</li></ul>",
   "privacy.s10": "<h2>Cambios a esta política</h2><p>Si actualizamos esta política, publicaremos la nueva versión en esta página con una fecha nueva.</p>",
-  "privacy.s11": "<h2>Contacto</h2><p>Para cualquier pregunta sobre esta política o su información, escriba a <a href=\"mailto:administration@beacon-schools.com\">administration@beacon-schools.com</a>.</p>"
+  "privacy.s11": "<h2>Contacto</h2><p>Para cualquier pregunta sobre esta política o su información, escriba a <a href=\"mailto:jsalazar@beacon-schools.com\">jsalazar@beacon-schools.com</a>.</p>"
 });
