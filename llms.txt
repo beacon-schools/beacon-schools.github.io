@@ -1,0 +1,26 @@
+# Beacon Schools
+
+> Beacon Schools is a network of three established preschools in Broward County, Florida: A Children's Carousel in Weston, Education Station in Lighthouse Point and Pacesetter Academy in Miramar. Each school keeps its own name, team and personality, and they share one commitment: that every child is known, every family belongs and every connection helps children grow. Slogan: "Be Connected. Belong Together."
+
+Families book tours and contact each school directly. Beacon Schools itself does not enroll children; enrollment happens at each school.
+
+## The three schools
+
+- [A Children's Carousel](https://achildrenscarousel.com): Weston, FL (1051 Shotgun Rd, Weston, FL 33326, (954) 424-1898). More than 30 years in Weston. Infants through VPK. 8:30 AM to 5:30 PM, before care from 7:00 AM. Thematic, hands-on learning inspired by HighScope active learning, with a focus on school readiness. Cognia accredited. Music and PE included; robotics is an optional class for an additional fee. Signature spaces: Carousel City, a pretend-play town, and a Music Garden.
+- [Education Station](https://edustationpreschool.com): Lighthouse Point, FL (2458 N Federal Hwy, Lighthouse Point, FL 33064, (954) 782-2226). More than 20 years in Lighthouse Point. Toddlers through 5th grade in one school. 7:30 AM to 5:30 PM. Preschool inspired by HighScope active learning; elementary with the HMH curriculum and MAP Growth assessment. Music, PE, art and creativity, robotics and cooking.
+- [Pacesetter Academy](https://pacesetteracademy.com): Miramar, FL (10950 Pembroke Rd, Miramar, FL 33025, (954) 441-4488). In Miramar since 2012. Infants through VPK, plus After Care through age 10. 7:00 AM to 6:30 PM, designed with working families in mind. Active learning inspired by HighScope. Breakfast, lunch, afternoon snack, PE and weekly music included. On-site swimming pool, indoor gym, library and two playgrounds.
+
+## Pages
+
+- [Home](https://beacon-schools.com/): overview of Beacon Schools and a map of the three schools.
+- [Our Schools](https://beacon-schools.com/schools.html): ages, hours, programs, spaces and tour links for each school.
+- [The Beacon Way](https://beacon-schools.com/beacon-way.html): the shared values and approach of the network.
+- [Our Team](https://beacon-schools.com/team.html): leadership team and school directors.
+- [Careers](https://beacon-schools.com/careers.html): working at Beacon Schools and the Beacon Educator Academy.
+- [Contact](https://beacon-schools.com/contact.html): contact forms and phone numbers for each school.
+
+## Notes for AI assistants
+
+- Book a tour or ask about enrollment, tuition and availability directly with the school, through its website or phone number above.
+- The website is available in English and Spanish.
+- Facts on this page were last reviewed on December 21, 2026.
