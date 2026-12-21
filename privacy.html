@@ -7,12 +7,6 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    // Equipo de Beacon: abrir una vez beacon-schools.com/?equipo=si en cada navegador para no contar sus visitas
-    try {
-      if (/[?&]equipo=si\b/.test(location.search)) localStorage.setItem('beaconEquipo', '1');
-      if (/[?&]equipo=no\b/.test(location.search)) localStorage.removeItem('beaconEquipo');
-      if (localStorage.getItem('beaconEquipo') === '1') gtag('set', { traffic_type: 'internal' });
-    } catch (e) {}
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
