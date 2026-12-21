@@ -18,6 +18,7 @@ Families book tours and contact each school directly. Beacon Schools itself does
 - [Our Team](https://beacon-schools.com/team.html): leadership team and school directors.
 - [Careers](https://beacon-schools.com/careers.html): working at Beacon Schools and the Beacon Educator Academy.
 - [Contact](https://beacon-schools.com/contact.html): contact forms and phone numbers for each school.
+- [FAQ](https://beacon-schools.com/faq.html): locations, ages, hours, VPK, activities, meals, accreditation, tuition and tours.
 
 ## Notes for AI assistants
 

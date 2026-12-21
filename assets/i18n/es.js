@@ -57,6 +57,7 @@ window.I18N.es = {
   "footer.partOf": "A Children's Carousel, Education Station y Pacesetter Academy son parte de Beacon Schools.",
   "footer.notes": "Mostrar notas de revisión",
   "footer.copy": "© 2027 Beacon Schools",
+  "nav.faq": "Preguntas frecuentes",
   "footer.privacy": "Política de privacidad",
 
   "home.meta.title": "Beacon Schools | Preescolares en Broward County, FL",
