@@ -64,6 +64,8 @@ Object.assign(window.I18N.en, {
   "careers.hero.cta": "See open positions",
   "careers.hero.photoNote": "G-14 · Pacesetter Academy",
   "careers.academy.photoNote": "G-12 · Pacesetter Academy",
+  "careers.linkedin.text": "Follow us on LinkedIn to stay up to date on our latest openings.",
+  "careers.linkedin.cta": "Follow Beacon Schools on LinkedIn",
   "careers.openings.cta": "See open positions on LinkedIn"
 });
 Object.assign(window.I18N.es, {
@@ -131,5 +133,7 @@ Object.assign(window.I18N.es, {
   "careers.hero.cta": "Ver vacantes",
   "careers.hero.photoNote": "G-14 · Pacesetter Academy",
   "careers.academy.photoNote": "G-12 · Pacesetter Academy",
+  "careers.linkedin.text": "Síguenos en LinkedIn para estar al día con nuestras vacantes más recientes.",
+  "careers.linkedin.cta": "Sigue a Beacon Schools en LinkedIn",
   "careers.openings.cta": "Ver vacantes en LinkedIn"
 });
