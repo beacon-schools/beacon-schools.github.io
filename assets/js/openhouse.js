@@ -2,7 +2,7 @@
    Home: slim bar above the header. Our Schools: one box per school.
    Dates switch by themselves, in Florida time. Remove after February 28, 2027.
    ENABLED = false keeps everything hidden on the public site.
-   Local preview only (localhost or file): add ?promo-date=2027-01-05 to the address. */
+   Local preview only (localhost or file): add ?oh-date=2027-01-05 to the address. */
 (function () {
   "use strict";
 
@@ -52,7 +52,7 @@
   };
 
   var local = /^(localhost|127\.0\.0\.1|)$/.test(window.location.hostname);
-  var preview = local ? (/[?&]promo-date=(\d{4}-\d{2}-\d{2})/.exec(window.location.search) || [])[1] : null;
+  var preview = local ? (/[?&]oh-date=(\d{4}-\d{2}-\d{2})/.exec(window.location.search) || [])[1] : null;
   if (!ENABLED && !preview) return;
 
   function floridaToday() {
@@ -71,10 +71,10 @@
     var header = document.querySelector(".site-header");
     if (!header || !document.body.classList.contains("page-home") || !upcoming.length) return;
     var s = strings();
-    var bar = document.querySelector(".promo-bar");
+    var bar = document.querySelector(".oh-bar");
     if (!bar) {
       bar = document.createElement("aside");
-      bar.className = "promo-bar";
+      bar.className = "oh-bar";
       header.parentNode.insertBefore(bar, header);
     }
     var names = upcoming.map(function (e) { return e.name; });
@@ -93,10 +93,10 @@
       var tour = article.querySelector(".school-card__actions a.btn--school");
       var href = isEvent ? e.form : tour && tour.href;
       if (!href) return;
-      var box = article.querySelector(".promo-box");
+      var box = article.querySelector(".oh-box");
       if (!box) {
         box = document.createElement("div");
-        box.className = "promo-box";
+        box.className = "oh-box";
         head.insertAdjacentElement("afterend", box);
         box.addEventListener("click", function (ev) {
           if (isEvent && ev.target.closest("a") && typeof window.gtag === "function") {
@@ -105,7 +105,7 @@
         });
       }
       box.innerHTML =
-        '<p class="promo-box__date"><span>' + (isEvent ? s.month : s.feb) + "</span> <b>" + (isEvent ? e.day : "28") + "</b> <span>" + (isEvent ? s.weekday : s.last) + "</span></p>" +
+        '<p class="oh-box__date"><span>' + (isEvent ? s.month : s.feb) + "</span> <b>" + (isEvent ? e.day : "28") + "</b> <span>" + (isEvent ? s.weekday : s.last) + "</span></p>" +
         '<div><h3>' + (isEvent ? s.title : s.offerTitle) + "</h3><p>" + (isEvent ? s.event : s.offer)[e.id] + "</p><small>" + s.small + "</small></div>" +
         '<a class="btn btn--school" data-school="' + e.id + '" href="' + href.replace(/&/g, "&amp;") + '" target="_blank" rel="noopener">' +
         (isEvent ? s.reserve : s.tour) + '<span class="visually-hidden">, ' + e.name + s.tab + "</span></a>";
