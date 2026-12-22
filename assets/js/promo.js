@@ -1,4 +1,4 @@
-/* Open house and enrollment offer notices (January and February 2027).
+/* Open house and enrollment offer notices (December 22, 2026 to February 28, 2027).
    Home: slim bar above the header. Our Schools: one box per school.
    Dates switch by themselves, in Florida time. Remove after February 28, 2027.
    ENABLED = false keeps everything hidden on the public site.
@@ -7,7 +7,7 @@
   "use strict";
 
   var ENABLED = true;
-  var START = "2027-01-02";
+  var START = "2026-12-22";
   var END = "2027-02-28";
   var FORM = "https://docs.google.com/forms/d/e/";
   /* In date order */
