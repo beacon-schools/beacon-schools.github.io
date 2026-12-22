@@ -1144,3 +1144,19 @@ html[lang] .photo[data-school] .photo-note::before, html[lang] .hero-slide .phot
   .photo:not([data-hero-slider]) > img { transition: transform 600ms var(--ease-out); }
   .photo:not([data-hero-slider]):hover > img, .card:hover .photo > img { transform: scale(1.04); }
 }
+
+/* ---------- Buttons under the mouse: small lift and a soft light passing across (not on touch) ---------- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn, .oh-bar a { position: relative; overflow: hidden; }
+  .oh-bar a { transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .btn::after, .oh-bar a::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+    transform: translateX(-140%) skewX(-15deg);
+  }
+  .btn--secondary::after, .btn--school-outline::after { background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0)); }
+  .btn:not(:disabled):hover, .oh-bar a:hover { transform: translateY(-2px); }
+  .btn:not(:disabled):hover { box-shadow: var(--shadow-soft); }
+  .btn:not(:disabled):hover::after, .oh-bar a:hover::after { transform: translateX(270%) skewX(-15deg); transition: transform 600ms var(--ease-out); }
+  .btn:not(:disabled):active, .oh-bar a:active { transform: scale(0.96); }
+}
