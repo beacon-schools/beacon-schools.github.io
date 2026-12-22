@@ -1105,3 +1105,22 @@ html[lang] .photo[data-school] .photo-note::before, html[lang] .hero-slide .phot
   .oh-box__date { min-width: 80px; }
   .oh-box .btn { grid-column: 1 / -1; }
 }
+
+/* ---------- Lighthouse light on the logo: once per visit (html.is-lighting is set in the head) ---------- */
+.brand { position: relative; }
+.brand-light { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.is-lighting .brand-light { display: block; }
+.brand-light * { transform-box: fill-box; }
+.brand-light .bl-l { transform-origin: left; }
+.brand-light .bl-r { transform-origin: right; }
+.brand-light .bl-ray.bl-l { transform-origin: right; }
+.brand-light .bl-ray.bl-r { transform-origin: left; }
+.bl-lamp { fill: var(--navy-900); animation: bl-lamp 380ms 350ms ease-out both; }
+.bl-halo { transform-origin: center; animation: bl-halo 1100ms 350ms ease-out both; }
+.bl-cover { fill: var(--white); animation: bl-cover 480ms 620ms var(--ease-out) both; }
+.bl-ray { mix-blend-mode: multiply; animation: bl-ray 1100ms 700ms ease-out both; }
+@keyframes bl-lamp { to { opacity: 0; } }
+@keyframes bl-halo { 0% { opacity: 0; transform: scale(0.4); } 40% { opacity: 0.9; } 100% { opacity: 0; transform: scale(1.25); } }
+@keyframes bl-cover { to { transform: scaleX(0); } }
+@keyframes bl-ray { 0% { opacity: 0; transform: scaleX(0.3); } 35% { opacity: 0.75; } 100% { opacity: 0; transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .brand-light { display: none !important; } }
