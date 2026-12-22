@@ -1124,3 +1124,23 @@ html[lang] .photo[data-school] .photo-note::before, html[lang] .hero-slide .phot
 @keyframes bl-cover { to { transform: scaleX(0); } }
 @keyframes bl-ray { 0% { opacity: 0; transform: scaleX(0.3); } 35% { opacity: 0.75; } 100% { opacity: 0; transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .brand-light { display: none !important; } }
+
+/* ---------- Soft reveal on scroll (initReveal in main.js) ---------- */
+.will-reveal { opacity: 0; }
+.will-reveal.is-revealing { animation: reveal-in 480ms var(--ease-out) both; }
+@keyframes reveal-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media print { .will-reveal { opacity: 1; } }
+
+/* ---------- Map: each lighthouse flashes once as the beam passes ---------- */
+.map-pin__tower { overflow: visible; }
+.map-pin__glow, .map-pin__lamp { transform-box: fill-box; transform-origin: center; }
+.map-pin.is-flaring .map-pin__glow { animation: pin-glow 900ms var(--ease-out); }
+.map-pin.is-flaring .map-pin__lamp { animation: pin-lamp 900ms var(--ease-out); }
+@keyframes pin-glow { 0% { opacity: 0; transform: scale(0.5); } 35% { opacity: 1; transform: scale(1.5); } 100% { opacity: 0.45; transform: scale(1); } }
+@keyframes pin-lamp { 35% { transform: scale(1.5); } }
+
+/* ---------- Photos: slight zoom under the mouse (not on touch, not in the hero slideshow) ---------- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .photo:not([data-hero-slider]) > img { transition: transform 600ms var(--ease-out); }
+  .photo:not([data-hero-slider]):hover > img, .card:hover .photo > img { transform: scale(1.04); }
+}

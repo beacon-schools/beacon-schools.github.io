@@ -463,7 +463,7 @@
           beam.setAttribute("opacity", String(Math.min(1, el / 300)));
           angles.forEach(function (ang, i) {
             if (a > ang + 3) return;
-            pins[i].classList.add("is-lit");
+            pins[i].classList.add("is-lit", "is-flaring"); // one flash as the beam passes
             var halo = root.querySelector('[data-halo-for="' + i + '"]');
             if (halo) halo.classList.add("is-lit");
           });
@@ -595,6 +595,47 @@
     });
   }
 
+  /* ---------- Soft reveal on scroll ----------
+     Only blocks below the first screen, once each. Content stays visible without JS,
+     with reduced motion, when printing and when reached with the keyboard.
+     The class is removed at the end so no transform is left behind. Maps and reviews
+     are skipped: they have their own motion (and the map panel is position: fixed). */
+  function initReveal() {
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
+    if (document.body.matches(".page-faq, .page-privacy")) return; // reading pages stay still
+    var blocks = [];
+    document.querySelectorAll("main > section:not(:first-of-type) > .container").forEach(function (box) {
+      Array.prototype.forEach.call(box.children, function (el) {
+        if (el.matches("article.sp")) blocks.push.apply(blocks, el.children); else blocks.push(el);
+      });
+    });
+    blocks = blocks.filter(function (el) {
+      return !el.matches("[data-beacon-map], [data-testimonials], dialog") &&
+        !el.querySelector("[data-beacon-map], [data-testimonials], dialog, iframe") &&
+        el.getBoundingClientRect().top > window.innerHeight;
+    });
+    var done = function (el) { el.classList.remove("will-reveal", "is-revealing"); };
+    var show = function (el) {
+      io.unobserve(el);
+      if (!el.classList.contains("will-reveal")) return;
+      el.classList.add("is-revealing");
+      window.setTimeout(function () { done(el); }, 600);
+    };
+    var alive = false;
+    var io = new IntersectionObserver(function (entries) {
+      alive = true;
+      entries.forEach(function (e) { if (e.isIntersecting) show(e.target); });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    blocks.forEach(function (el) {
+      el.classList.add("will-reveal");
+      el.addEventListener("focusin", function () { io.unobserve(el); done(el); }, { once: true });
+      io.observe(el);
+    });
+    window.addEventListener("beforeprint", function () { blocks.forEach(done); });
+    // Safety net: if the observer never answers, show everything.
+    window.setTimeout(function () { if (!alive) blocks.forEach(done); }, 1500);
+  }
+
   /* ---------- Boot ---------- */
   function init() {
     initHeader();
@@ -613,4 +654,5 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+  window.addEventListener("load", initReveal);
 })();
